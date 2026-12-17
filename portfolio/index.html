@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тимур — веб-разработчик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Перейти к основному содержанию</a>
+
+  <!-- Панель доступности (слабовидящие + скринридер + слабослышащие + язык) -->
+  <div class="a11y-bar" role="region" aria-label="Панель доступности">
+    <button type="button" id="vi-toggle" aria-pressed="false" data-i18n="a11y_vision">Режим для слабовидящих</button>
+    <button type="button" id="sr-toggle" aria-pressed="false" data-i18n="a11y_sr_off">Скринридер: выкл</button>
+    <button type="button" id="sr-read-page" data-i18n="a11y_read">Прочитать страницу</button>
+    <button type="button" id="hh-toggle" aria-pressed="false" data-i18n="a11y_hearing">Режим для слабослышащих: выкл</button>
+    <button type="button" id="lang-toggle" class="lang-btn">EN</button>
+  </div>
+
+  <!-- Визуальный индикатор уведомлений и субтитров для слабослышащих -->
+  <div id="visual-captions" class="visual-captions" role="status" aria-live="polite" hidden>
+    <span class="caption-badge">СУБТИТРЫ / УВЕДОМЛЕНИЕ</span>
+    <span id="visual-captions-text"></span>
+  </div>
+  <div id="a11y-live" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- Шапка и навигация -->
+  <header>
+    <nav aria-label="Основная навигация">
+      <a href="#about" data-i18n="nav_about">Обо мне</a>
+      <a href="#skills" data-i18n="nav_skills">Навыки</a>
+      <a href="#gallery" data-i18n="nav_gallery">Галерея</a>
+      <a href="#projects" data-i18n="nav_projects">Проекты</a>
+      <a href="#contact" data-i18n="nav_contact">Контакты</a>
+      <a href="404.html">404</a>
+    </nav>
+    <h1 data-i18n="hero_name">Тимур</h1>
+    <p data-i18n="hero_role">Начинающий веб-разработчик</p>
+  </header>
+
+  <main id="main-content">
+    <!-- Обо мне + визуальный видео/аудио-транскрипт для слабослышащих -->
+    <section id="about">
+      <img src="avatar/avatar.jpg" alt="Тимур" class="avatar">
+      <div class="about-text">
+        <h2 data-i18n="about_title">Обо мне</h2>
+        <p data-i18n="about_text">Привет! Я изучаю веб-разработку и создаю сайты на HTML и CSS. Это мой первый проект, сделанный с нуля. Стремлюсь писать чистый код и делать удобные, адаптивные интерфейсы.</p>
+        
+        <!-- Текстовый транскрипт аудиоприветствия (акцентируется в режиме для слабослышащих) -->
+        <details class="media-transcript" id="about-transcript">
+          <summary data-i18n="transcript_title">📝 Текстовая расшифровка приветствия (для слабослышащих)</summary>
+          <p data-i18n="transcript_body">[Звуковой фон: спокойная музыка] «Здравствуйте! Меня зовут Тимур. На этом сайте вы можете посмотреть мои учебные веб-проекты, проверить их работу с помощью фильтров и связаться со мной через форму обратной связи».</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Навыки -->
+    <section id="skills">
+      <h2 data-i18n="skills_title">Навыки</h2>
+      <ul class="skills-list">
+        <li data-i18n="skill_1">HTML5 — семантическая вёрстка</li>
+        <li data-i18n="skill_2">CSS3 — flexbox, grid, адаптивность</li>
+        <li data-i18n="skill_3">Основы JavaScript</li>
+        <li data-i18n="skill_4">Git и публикация сайтов</li>
+      </ul>
+    </section>
+
+    <!-- Слайдер без библиотек -->
+    <section id="gallery">
+      <h2 data-i18n="slider_title">Превью работ</h2>
+      <div class="slider" role="region" aria-label="Слайдер проектов">
+        <div class="slides" id="slides">
+          <div class="slide slide-1">
+            <h3 data-i18n="slide1_title">☕ Сайт кофейни</h3>
+            <p data-i18n="slide1_desc">Адаптивный лендинг с интерактивным меню и бронированием</p>
+          </div>
+          <div class="slide slide-2">
+            <h3 data-i18n="slide2_title">✈ Блог о путешествиях</h3>
+            <p data-i18n="slide2_desc">Многостраничный сайт с маршрутами и фотогалереей</p>
+          </div>
+          <div class="slide slide-3">
+            <h3 data-i18n="slide3_title">📚 Список книг</h3>
+            <p data-i18n="slide3_desc">Веб-приложение с живым поиском и сохранением прогресса</p>
+          </div>
+        </div>
+        <button type="button" class="slider-btn prev" id="prev-slide" aria-label="Предыдущий слайд">&#10094;</button>
+        <button type="button" class="slider-btn next" id="next-slide" aria-label="Следующий слайд">&#10095;</button>
+        <div class="slider-dots" id="slider-dots"></div>
+      </div>
+    </section>
+
+    <!-- Проекты -->
+    <section id="projects">
+      <h2 data-i18n="projects_title">Мои проекты</h2>
+
+      <div class="projects-controls">
+        <div class="filter-buttons" role="group" aria-label="Фильтр проектов">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filter_all">Все</button>
+          <button type="button" class="filter-btn" data-filter="landing" data-i18n="filter_landing">Лендинги</button>
+          <button type="button" class="filter-btn" data-filter="multipage" data-i18n="filter_multipage">Многостраничные</button>
+          <button type="button" class="filter-btn" data-filter="app" data-i18n="filter_app">JS-приложения</button>
+        </div>
+        <input type="search" id="project-search" class="search-input" placeholder="Поиск по проектам..." aria-label="Поиск по проектам">
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Контакты (Netlify Forms + визуальная индикация ошибок для слабослышащих) -->
+    <section id="contact">
+  <h2 data-i18n="contact_title">Связаться со мной</h2>
+  <p class="contact-note" data-i18n="contact_note">💬 Предпочтительный способ связи: текстовые сообщения и e-mail (без звонков).</p>
+
+  <!-- Впишите ваш Gmail в атрибут action после слэша -->
+  <form action="https://formsubmit.co/timurbudazapov81@gmail.com" method="POST" id="contact-form">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="Новое сообщение с сайта-портфолио">
+
+    <label for="name" data-i18n="form_name">Имя</label>
+    <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+
+    <label for="email" data-i18n="form_email">E-mail</label>
+    <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+
+    <label for="message" data-i18n="form_message">Сообщение (сохраняется автоматически)</label>
+    <textarea id="message" name="message" rows="4" placeholder="Напишите сообщение..." required></textarea>
+
+    <button type="submit" data-i18n="form_submit">Отправить</button>
+  </form>
+</section>
+
+  </main>
+
+  <footer>
+    <p data-i18n="footer_text">© 2026 Тимур. Учебный проект на HTML + CSS + JS.</p>
+  </footer>
+
+  <!-- Модальное окно с деталями карточки -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть окно">&times;</button>
+      <span class="modal-badge" id="modal-category"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <p class="modal-tech" id="modal-tech"></p>
+    </div>
+  </div>
+
+  <!-- Кнопка «Наверх» -->
+  <button type="button" id="scroll-top" class="scroll-top" aria-label="Наверх" title="Наверх">&#8593;</button>
+
+  <script src="accessibility.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
