@@ -109,23 +109,27 @@
 
     <!-- Контакты (Netlify Forms + визуальная индикация ошибок для слабослышащих) -->
     <section id="contact">
-      <h2 data-i18n="contact_title">Связаться со мной</h2>
-      <p class="contact-note" data-i18n="contact_note">💬 Предпочтительный способ связи: текстовые сообщения и e-mail (без звонков).</p>
-      <form name="portfolio-contact" method="POST" data-netlify="true" id="contact-form">
-        <input type="hidden" name="form-name" value="portfolio-contact">
+  <h2 data-i18n="contact_title">Связаться со мной</h2>
+  <p class="contact-note" data-i18n="contact_note">💬 Предпочтительный способ связи: текстовые сообщения и e-mail (без звонков).</p>
 
-        <label for="name" data-i18n="form_name">Имя</label>
-        <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+  <!-- Впишите ваш Gmail в атрибут action после слэша -->
+  <form action="https://formsubmit.co/timurbudazapov81@gmail.com" method="POST" id="contact-form">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_subject" value="Новое сообщение с сайта-портфолио">
 
-        <label for="email" data-i18n="form_email">E-mail</label>
-        <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+    <label for="name" data-i18n="form_name">Имя</label>
+    <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
 
-        <label for="message" data-i18n="form_message">Сообщение (сохраняется автоматически)</label>
-        <textarea id="message" name="message" rows="4" placeholder="Напишите сообщение..." required></textarea>
+    <label for="email" data-i18n="form_email">E-mail</label>
+    <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
 
-        <button type="submit" data-i18n="form_submit">Отправить</button>
-      </form>
-    </section>
+    <label for="message" data-i18n="form_message">Сообщение (сохраняется автоматически)</label>
+    <textarea id="message" name="message" rows="4" placeholder="Напишите сообщение..." required></textarea>
+
+    <button type="submit" data-i18n="form_submit">Отправить</button>
+  </form>
+</section>
+
   </main>
 
   <footer>
